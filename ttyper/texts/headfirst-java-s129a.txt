@@ -1,0 +1,11 @@
+Animal
+a
+=
+new
+Wolf();
+a.makeNoise();
+corre
+la
+versión
+de
+Wolf.

@@ -1,0 +1,11 @@
+El
+compilador
+mira
+la
+referencia;
+la
+JVM
+mira
+el
+objeto
+real.
