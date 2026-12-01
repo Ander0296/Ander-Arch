@@ -31,23 +31,40 @@ hl.config({
 	},
 })
 
-hl.workspace_rule({
-	workspace = "special:terminal", -- workspace especial para el scratchpad
-	on_created_empty = "[float; size 900 550; center] kitty --app-id scratch_term", -- abre kitty flotante y centrada cuando está vacío
-	persistent = false, -- se destruye cuando cerrás la terminal, así la próxima vez spawnea de nuevo
-})
+-- Scratchpads: qué app abrir cuando se crea cada workspace especial vacío.
+-- Reemplaza al viejo on_created_empty de workspace_rule (deprecado en Hyprland 0.57).
+local scratchpads = {
+	["special:terminal"] = { -- scratchpad de terminal
+		cmd = "kitty --app-id scratch_term",
+		rules = { float = true, size = "900 550", center = true }, -- kitty flotante y centrada
+	},
+	["special:typing"] = { -- scratchpad de ttyper
+		cmd = "kitty --class typing-practice -e bash ~/.config/hypr/scripts/ttyper-random.sh", -- elige una frase al azar
+		rules = { float = true, size = "1000 400", center = true },
+	},
+	["special:music"] = { -- scratchpad de Zuno (YouTube Music)
+		cmd = "zuno",
+		rules = { float = true, size = "1200 800", center = true },
+	},
+}
 
-hl.workspace_rule({
-	workspace = "special:typing", -- workspace especial para el scratchpad de ttyper
-	on_created_empty = "[float; size 1000 400; center] kitty --class typing-practice -e bash ~/.config/hypr/scripts/ttyper-random.sh", -- elige una frase al azar y abre ttyper flotante
-	persistent = false, -- se destruye al cerrar, así la próxima vez elige otra frase al azar
-})
+hl.on("workspace.created", function(ws) -- se dispara cada vez que nace un workspace
+	local pad = scratchpads[ws.name] -- ¿es uno de mis scratchpads?
+	if pad and ws.is_empty then -- solo si está vacío (igual que hacía on_created_empty)
+		local rules = { workspace = ws.name } -- la ventana va a ese workspace especial
+		for k, v in pairs(pad.rules) do -- y suma float/size/center
+			rules[k] = v
+		end
+		hl.exec_cmd(pad.cmd, rules) -- lanza la app con esas reglas
+	end
+end)
 
-hl.workspace_rule({
-	workspace = "special:music", -- workspace especial para el scratchpad de Zuno (YouTube Music)
-	on_created_empty = "[float; size 1200 800; center] zuno", -- abre Zuno flotante y centrado solo cuando el scratchpad está vacío
-	persistent = false, -- se destruye al cerrar Zuno, así el próximo toggle lo vuelve a spawnear
-})
+for name in pairs(scratchpads) do
+	hl.workspace_rule({
+		workspace = name,
+		persistent = false, -- se destruye al cerrar la app, así el próximo toggle la vuelve a abrir
+	})
+end
 
 hl.workspace_rule({
 	workspace = "9", -- workspace 9 (tecla SUPER+9)
