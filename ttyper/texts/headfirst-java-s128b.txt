@@ -1,0 +1,13 @@
+Una
+clase
+abstracta
+tiene
+constructor:
+corre
+cada
+vez
+que
+se
+crea
+una
+subclase.

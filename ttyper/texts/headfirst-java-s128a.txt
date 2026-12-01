@@ -1,0 +1,6 @@
+public
+Hippo(String
+name)
+{
+super(name);
+}
