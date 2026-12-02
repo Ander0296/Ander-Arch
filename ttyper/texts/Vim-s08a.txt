@@ -1,0 +1,15 @@
+Esc
+vuelve
+a
+Normal;
+i
+escribe
+antes,
+a
+después,
+I
+y
+A
+en
+la
+línea.

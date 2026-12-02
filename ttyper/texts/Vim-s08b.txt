@@ -1,0 +1,13 @@
+En
+Normal
+p
+es
+put;
+Ctrl-r
+rehace,
+pero
+en
+Insert
+Ctrl-r
++
+pega.

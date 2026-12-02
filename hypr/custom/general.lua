@@ -8,6 +8,7 @@ hl.config({
 	input = {
 		kb_layout = "us",
 		kb_variant = "dvorak-alt-intl", -- variante dvorak con teclas internacionales en AltGr
+		kb_options = "caps:escape_shifted_capslock", -- Bloq Mayús = Esc (para Vim); Shift + Bloq Mayús = Bloq Mayús de siempre
 		numlock_by_default = true,
 		repeat_rate = 50, -- repeticiones por segundo al sostener una tecla
 		repeat_delay = 300, -- ms antes de que empiece la repetición
