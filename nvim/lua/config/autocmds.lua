@@ -12,3 +12,26 @@
 -- inglés (spell), que subraya todo lo escrito en español.
 -- Para un buffer puntual se vuelven a prender con <leader>uw (wrap) y <leader>us (spell).
 vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- Registro de teclas para los ejercicios del proyecto Vim: guarda cada tecla
+-- que se escribe en ~/.local/state/nvim/teclas.log. El archivo se vacía cada
+-- vez que se abre nvim, así que siempre tiene solo la última sesión.
+-- Los clics quedan como <LeftMouse>; la rueda y el arrastre del mouse se ignoran.
+-- Para desactivarlo, borrar este bloque.
+local keylog = io.open(vim.fn.stdpath("state") .. "/teclas.log", "w")
+if keylog then
+  local ignored = { "ScrollWheel", "Drag", "Release", "MouseMove" }
+  vim.on_key(function(_, typed)
+    if not typed or typed == "" then
+      return
+    end
+    local key = vim.fn.keytrans(typed)
+    for _, pattern in ipairs(ignored) do
+      if key:find(pattern) then
+        return
+      end
+    end
+    keylog:write(key)
+    keylog:flush()
+  end, vim.api.nvim_create_namespace("keylog"))
+end
