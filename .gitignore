@@ -66,3 +66,6 @@
 
 # --- Frases de ttyper del proyecto Vim: quedan solo locales ---
 /ttyper/texts/Vim-*.txt
+
+# --- Backups sueltos: nunca versionar ---
+*.bak
