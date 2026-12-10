@@ -82,6 +82,13 @@ cada cambio versionado impacta en todos.
   Con NVIDIA, Waydroid necesita ajustes extra: revisarlo antes de empezar.
 - wireplumber/ → un solo ajuste: que los auriculares BT no se vayan solos a
   modo headset (bajaría toda la salida a calidad teléfono).
+- Vimium (Brave) y Vimium+ (Obsidian) → no se versionan (perfil de Brave y vault
+  ~/Documents/Vim). POR MÁQUINA, cambiar los caracteres de las etiquetas de `f` a
+  la fila central dvorak `aoeuidhtns`:
+  1. Brave: instalar Vimium desde la Chrome Web Store → Options → Advanced Options
+     → "Characters used for link hints" → Save changes.
+  2. Obsidian: Settings → Vimium+ → "Hint characters" (se guarda solo; queda en
+     .obsidian/plugins/vimium-plus/data.json → hintChars).
 
 ### Engram
 - El project es "ander-arch" (basename real de esta carpeta, NO inventar otro
