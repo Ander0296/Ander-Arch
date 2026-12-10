@@ -89,6 +89,13 @@ cada cambio versionado impacta en todos.
      → "Characters used for link hints" → Save changes.
   2. Obsidian: Settings → Vimium+ → "Hint characters" (se guarda solo; queda en
      .obsidian/plugins/vimium-plus/data.json → hintChars).
+  3. Gmail: activar sus atajos (⚙ → Ver todos los ajustes → General →
+     "Habilitar combinaciones de teclas" → Guardar cambios). En Vimium → Excluded
+     URLs and keys, la regla de fábrica `https?://mail.google.com/*` viene con Keys
+     vacío (Vimium apagado en Gmail): poner `jkouexrac#/` → Save changes.
+  4. Claude Code: `/config` → Editor mode → vim (queda en ~/.claude.json, fuera
+     del repo). Para leer el chat con j/k: Ctrl+O (con "tui": "fullscreen", el
+     historial de kitty no tiene la conversación).
 
 ### Engram
 - El project es "ander-arch" (basename real de esta carpeta, NO inventar otro
